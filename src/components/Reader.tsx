@@ -3,8 +3,9 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { BOOKS, chapterCount, getBook, bookName, type Lang } from "@/lib/books";
+import { BOOKS, LANGS, TR_SHORT, chapterCount, getBook, bookName, type Lang } from "@/lib/books";
 import { loadBook } from "@/lib/bible";
+import { findParallel, mapChapter } from "@/lib/parallel";
 import { useI18n } from "@/lib/i18n";
 import { useNotes } from "@/lib/notes-store";
 import { kindColor, type Note } from "@/lib/types";
@@ -12,6 +13,11 @@ import { NotePanel } from "./NotePanel";
 
 const POS_KEY = "lr-pos";
 const TR_KEY = "lr-tr";
+const TR2_KEY = "lr-tr2";
+
+const TR_KEY_LABEL = { ru: "trRu", en: "trEn", de: "trDe" } as const;
+
+const isLang = (v: unknown): v is Lang => LANGS.includes(v as Lang);
 const DEFAULT_POS = { b: "JHN", c: 1 };
 
 function readStoredPos(): { b: string; c: number } {
@@ -33,25 +39,30 @@ function ReaderInner() {
   const paramBook = params.get("b");
   const [stored, setStored] = useState(DEFAULT_POS);
   const [storedTr, setStoredTr] = useState<Lang | null>(null);
+  const [storedTr2, setStoredTr2] = useState<Lang | null>(null);
   useEffect(() => {
     setStored(readStoredPos());
-    const tr = localStorage.getItem(TR_KEY);
-    if (tr === "ru" || tr === "en") setStoredTr(tr);
+    const saved = localStorage.getItem(TR_KEY);
+    if (isLang(saved)) setStoredTr(saved);
+    const saved2 = localStorage.getItem(TR2_KEY);
+    if (isLang(saved2)) setStoredTr2(saved2);
   }, []);
 
   // Translation: explicit URL param > last choice > interface language.
   const paramTr = params.get("t");
-  const tr: Lang = paramTr === "ru" || paramTr === "en" ? paramTr : (storedTr ?? lang);
+  const tr: Lang = isLang(paramTr) ? paramTr : (storedTr ?? lang);
+  const tr2: Lang | null = storedTr2 && storedTr2 !== tr ? storedTr2 : null;
 
   const bookId = paramBook && getBook(paramBook) ? paramBook : stored.b;
   const maxChapter = chapterCount(bookId, tr);
   const chapter = Math.min(Math.max(1, Number(params.get("c") ?? (paramBook ? 1 : stored.c)) || 1), maxChapter);
   const verseParam = Number(params.get("v")) || null;
 
-  const [state, setState] = useState<{ status: "loading" | "ready" | "error"; verses: string[] }>({
+  const [state, setState] = useState<{ status: "loading" | "ready" | "error"; chapters: string[][] }>({
     status: "loading",
-    verses: [],
+    chapters: [],
   });
+  const [parallelBook, setParallelBook] = useState<{ tr: Lang; book: string; chapters: string[][] } | null>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -59,13 +70,26 @@ function ReaderInner() {
     setState((s) => ({ ...s, status: "loading" }));
     loadBook(tr, bookId)
       .then((chapters) => {
-        if (!cancelled) setState({ status: "ready", verses: chapters[chapter - 1] ?? [] });
+        if (!cancelled) setState({ status: "ready", chapters });
       })
-      .catch(() => !cancelled && setState({ status: "error", verses: [] }));
+      .catch(() => !cancelled && setState({ status: "error", chapters: [] }));
     return () => {
       cancelled = true;
     };
-  }, [tr, bookId, chapter]);
+  }, [tr, bookId]);
+
+  useEffect(() => {
+    if (!tr2) return setParallelBook(null);
+    let cancelled = false;
+    loadBook(tr2, bookId)
+      .then((chapters) => !cancelled && setParallelBook({ tr: tr2, book: bookId, chapters }))
+      .catch(() => !cancelled && setParallelBook(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [tr2, bookId]);
+
+  const verses = useMemo(() => state.chapters[chapter - 1] ?? [], [state.chapters, chapter]);
 
   useEffect(() => {
     localStorage.setItem(POS_KEY, JSON.stringify({ b: bookId, c: chapter }));
@@ -80,19 +104,43 @@ function ReaderInner() {
     [router, tr],
   );
 
+  const changeTranslation = (next: Lang) => {
+    if (next === tr) return;
+    // choosing the parallel language as the main one swaps the two
+    const nextParallel = next === tr2 ? tr : tr2;
+    localStorage.setItem(TR_KEY, next);
+    setStoredTr(next);
+    if (nextParallel) {
+      localStorage.setItem(TR2_KEY, nextParallel);
+      setStoredTr2(nextParallel);
+    }
+    const mapped = mapChapter(bookId, tr, next, chapter);
+    go(bookId, Math.min(mapped, chapterCount(bookId, next)), null, next);
+  };
+
+  const changeParallel = (value: string) => {
+    const next = isLang(value) ? value : null;
+    if (next) localStorage.setItem(TR2_KEY, next);
+    else localStorage.removeItem(TR2_KEY);
+    setStoredTr2(next);
+  };
+
   // Following the interface language switches the translation too.
   const prevLang = useRef(lang);
   useEffect(() => {
     if (prevLang.current === lang) return;
     prevLang.current = lang;
-    localStorage.setItem(TR_KEY, lang);
-    setStoredTr(lang);
-    const max = chapterCount(bookId, lang);
-    go(bookId, Math.min(chapter, max), null, lang);
+    changeTranslation(lang);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 
-  const verseCount = state.verses.length;
+  const parallel = useMemo(() => {
+    if (!tr2 || !verseParam || !parallelBook || parallelBook.tr !== tr2 || parallelBook.book !== bookId) return null;
+    if (state.status !== "ready") return null;
+    return findParallel(bookId, tr, tr2, chapter, verseParam, state.chapters, parallelBook.chapters);
+  }, [tr, tr2, bookId, chapter, verseParam, parallelBook, state]);
+
+  const verseCount = verses.length;
   const verse = verseParam && verseParam <= verseCount ? verseParam : null;
 
   useEffect(() => {
@@ -168,16 +216,28 @@ function ReaderInner() {
           <select
             className="select"
             value={tr}
-            onChange={(e) => {
-              const next = e.target.value as Lang;
-              localStorage.setItem(TR_KEY, next);
-              setStoredTr(next);
-              go(bookId, Math.min(chapter, chapterCount(bookId, next)), null, next);
-            }}
+            onChange={(e) => changeTranslation(e.target.value as Lang)}
             aria-label={t("translation")}
           >
-            <option value="ru">{t("trRu")}</option>
-            <option value="en">{t("trEn")}</option>
+            {LANGS.map((l) => (
+              <option key={l} value={l}>
+                {t(TR_KEY_LABEL[l])}
+              </option>
+            ))}
+          </select>
+          <select
+            className="select"
+            value={tr2 ?? "none"}
+            onChange={(e) => changeParallel(e.target.value)}
+            aria-label={t("parallel")}
+            title={t("parallel")}
+          >
+            <option value="none">{t("parallelNone")}</option>
+            {LANGS.filter((l) => l !== tr).map((l) => (
+              <option key={l} value={l}>
+                + {t(TR_KEY_LABEL[l])}
+              </option>
+            ))}
           </select>
           <div className="reader-steps">
             <button className="chip" onClick={() => step(-1)} disabled={!hasPrev} aria-label={t("previous")}>
@@ -196,7 +256,7 @@ function ReaderInner() {
           {state.status === "loading" && <p className="muted">{t("loading")}</p>}
           {state.status === "error" && <p className="muted">{t("loadError")}</p>}
           {state.status === "ready" &&
-            state.verses.map((text, i) => {
+            verses.map((text, i) => {
               const n = i + 1;
               const list = byVerse.get(n);
               return (
@@ -221,6 +281,15 @@ function ReaderInner() {
                       {Array.from(new Set(list.map((x) => x.kind))).map((k) => (
                         <i key={k} style={{ background: kindColor(k) }} />
                       ))}
+                    </span>
+                  )}
+                  {n === verse && parallel && tr2 && (
+                    <span className="verse-parallel" lang={tr2}>
+                      <b title={parallel.approximate ? t("approxHint") : undefined}>
+                        {TR_SHORT[tr2]}
+                        {parallel.approximate ? " ≈" : ""}
+                      </b>{" "}
+                      {parallel.text}
                     </span>
                   )}
                 </p>
@@ -252,7 +321,7 @@ function ReaderInner() {
               book={bookId}
               chapter={chapter}
               verse={verse}
-              verseText={state.verses[verse - 1] ?? ""}
+              verseText={verses[verse - 1] ?? ""}
               notes={byVerse.get(verse) ?? []}
               onClose={() => go(bookId, chapter)}
             />

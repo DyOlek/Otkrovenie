@@ -1,13 +1,19 @@
 import { BOOKS_DATA } from "./books.generated";
 
-export type Lang = "ru" | "en";
+export type Lang = "ru" | "en" | "de";
+
+export const LANGS: Lang[] = ["ru", "en", "de"];
+
+/** Short names of the bundled translations, shown next to references. */
+export const TR_SHORT: Record<Lang, string> = { ru: "СП", en: "KJV", de: "L1912" };
 
 export interface Book {
   id: string;
   index: number;
   ru: string;
   en: string;
-  chapters: { ru: number; en: number };
+  de: string;
+  chapters: Record<Lang, number>;
   testament: "old" | "new";
 }
 
@@ -18,7 +24,8 @@ export const BOOKS: Book[] = BOOKS_DATA.map((b, index) => ({
   index,
   ru: b.ru,
   en: b.en,
-  chapters: { ru: b.chapters.ru, en: b.chapters.en },
+  de: b.de,
+  chapters: { ru: b.chapters.ru, en: b.chapters.en, de: b.chapters.de },
   testament: index < NEW_TESTAMENT_START ? "old" : "new",
 }));
 

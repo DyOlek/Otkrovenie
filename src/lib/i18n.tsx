@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { Lang } from "./books";
+import { LANGS, type Lang } from "./books";
 
 const dict = {
   ru: {
@@ -16,7 +16,11 @@ const dict = {
     chapter: "Глава",
     translation: "Перевод",
     trRu: "Синодальный",
-    trEn: "KJV (English)",
+    trEn: "KJV",
+    trDe: "Лютер 1912",
+    parallel: "Под стихом",
+    parallelNone: "Без параллели",
+    approxHint: "Нумерация стихов в переводах может не совпадать",
     previous: "Назад",
     next: "Далее",
     oldTestament: "Ветхий Завет",
@@ -71,7 +75,7 @@ const dict = {
     importDone: "Добавлено записей",
     importError: "Не удалось прочитать файл",
     storageNote: "Записи хранятся только в вашем браузере. Делайте резервные копии.",
-    footer: "Синодальный перевод · KJV · данные остаются у вас",
+    footer: "Синодальный · KJV · Лютер 1912 · данные остаются у вас",
   },
   en: {
     appName: "Logos Reflect",
@@ -84,8 +88,12 @@ const dict = {
     book: "Book",
     chapter: "Chapter",
     translation: "Translation",
-    trRu: "Synodal (Russian)",
+    trRu: "Synodal",
     trEn: "KJV",
+    trDe: "Luther 1912",
+    parallel: "Under the verse",
+    parallelNone: "No parallel",
+    approxHint: "Verse numbering may differ between translations",
     previous: "Previous",
     next: "Next",
     oldTestament: "Old Testament",
@@ -140,7 +148,80 @@ const dict = {
     importDone: "Entries added",
     importError: "Could not read the file",
     storageNote: "Entries are stored only in your browser. Make backups.",
-    footer: "Synodal · KJV · your data stays with you",
+    footer: "Synodal · KJV · Luther 1912 · your data stays with you",
+  },
+  de: {
+    appName: "Echo des Wortes",
+    tagline: "Ein digitales Tagebuch des geistlichen Weges",
+    navSanctuary: "Heiligtum",
+    navPath: "Weg der Seele",
+    navLibrary: "Bibliothek",
+    theme: "Design",
+    language: "Sprache",
+    book: "Buch",
+    chapter: "Kapitel",
+    translation: "Übersetzung",
+    trRu: "Synodal",
+    trEn: "KJV",
+    trDe: "Luther 1912",
+    parallel: "Unter dem Vers",
+    parallelNone: "Keine Parallele",
+    approxHint: "Die Verszählung kann zwischen den Übersetzungen abweichen",
+    previous: "Zurück",
+    next: "Weiter",
+    oldTestament: "Altes Testament",
+    newTestament: "Neues Testament",
+    selectVerse: "Wähle einen Vers, um deine Offenbarung festzuhalten",
+    revelation: "Offenbarung",
+    newNote: "Neuer Eintrag",
+    placeholder: "Was hat sich dir in diesen Worten gezeigt?",
+    save: "Festhalten",
+    saved: "Deine Offenbarung wurde festgehalten",
+    cancel: "Abbrechen",
+    edit: "Bearbeiten",
+    delete: "Löschen",
+    deleteConfirm: "Diesen Eintrag löschen?",
+    close: "Schließen",
+    kind_thought: "Gedanke",
+    kind_prayer: "Gebet",
+    kind_question: "Frage an Gott",
+    kind_gratitude: "Dankbarkeit",
+    notesOnVerse: "Einträge zu diesem Vers",
+    loading: "Lädt…",
+    loadError: "Der Text konnte nicht geladen werden",
+    pathTitle: "Weg der Seele",
+    pathSubtitle: "Deine Einträge, verwandelt in ein Bild",
+    vizConstellation: "Sternbild",
+    vizRiver: "Strom des Lebens",
+    vizTree: "Baum des Wachstums",
+    demo: "Beispiel zeigen",
+    demoOn: "Das ist ein Beispiel. Deine Einträge bleiben unberührt.",
+    emptyPath: "Dein Weg erscheint hier, sobald du den ersten Eintrag schreibst.",
+    goRead: "Zum Lesen",
+    notesCount: "Einträge",
+    days: "Tage",
+    rangeAll: "Gesamt",
+    rangeYear: "Jahr",
+    rangeMonth: "Monat",
+    rangeWeek: "Woche",
+    zoomHint: "Mausrad zum Zoomen, Ziehen zum Verschieben",
+    streamHint: "Die Wellenhöhe zeigt, wie tief du an diesem Tag nachgedacht hast",
+    treeHint: "Jeder Eintrag ist ein Blatt an deinem Baum",
+    libraryTitle: "Bibliothek",
+    search: "Einträge durchsuchen…",
+    allKinds: "Alle Arten",
+    allBooks: "Alle Bücher",
+    sortNewest: "Neueste zuerst",
+    sortOldest: "Älteste zuerst",
+    sortBible: "Reihenfolge der Bibel",
+    noResults: "Nichts gefunden",
+    openInReader: "Im Text öffnen",
+    export: "Export",
+    import: "Import",
+    importDone: "Einträge hinzugefügt",
+    importError: "Die Datei konnte nicht gelesen werden",
+    storageNote: "Einträge werden nur in deinem Browser gespeichert. Mach Sicherungen.",
+    footer: "Synodal · KJV · Luther 1912 · deine Daten bleiben bei dir",
   },
 } as const;
 
@@ -160,7 +241,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "ru" || saved === "en") setLangState(saved);
+    if (LANGS.includes(saved as Lang)) setLangState(saved as Lang);
   }, []);
 
   useEffect(() => {
@@ -183,6 +264,8 @@ export function useI18n(): I18n {
   return ctx;
 }
 
+const LOCALES: Record<Lang, string> = { ru: "ru-RU", en: "en-US", de: "de-DE" };
+
 export function useLocale() {
-  return useI18n().lang === "ru" ? "ru-RU" : "en-US";
+  return LOCALES[useI18n().lang];
 }

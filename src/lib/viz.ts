@@ -1,4 +1,4 @@
-import { BOOKS } from "./books";
+import { BOOKS, type Lang } from "./books";
 import { NOTE_KINDS, type Note, type NoteKind } from "./types";
 
 export const DAY = 86_400_000;
@@ -60,9 +60,18 @@ const DEMO_TEXTS = {
     "Humility is not weakness but the right place of the heart.",
     "Forgive my hasty words. Let me listen before I speak.",
   ],
+  de: [
+    "Das erinnert mich daran, dass Ordnung immer mit dem Wort beginnt.",
+    "Herr, lehre mich zu vertrauen, wenn ich den Weg nicht sehe.",
+    "Warum ist Warten so schwer? Was sagst du mir in diesem Schweigen?",
+    "Danke für diesen Tag, für die stille Morgenstunde und die Menschen neben mir.",
+    "Seine Gnade ist jeden Morgen neu. Heute habe ich das besonders deutlich gespürt und wollte es ausführlich aufschreiben, um es an schweren Tagen wieder zu lesen.",
+    "Demut ist keine Schwäche, sondern der rechte Platz des Herzens.",
+    "Vergib mir meine vorschnellen Worte. Lass mich hören, bevor ich spreche.",
+  ],
 };
 
-export function demoNotes(lang: "ru" | "en", now = Date.now()): Note[] {
+export function demoNotes(lang: Lang, now = Date.now()): Note[] {
   const rnd = mulberry32(0.4242);
   const texts = DEMO_TEXTS[lang];
   const out: Note[] = [];

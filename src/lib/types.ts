@@ -1,4 +1,4 @@
-import type { Lang } from "./books";
+import { LANGS, type Lang } from "./books";
 
 export type NoteKind = "thought" | "prayer" | "question" | "gratitude";
 
@@ -23,7 +23,7 @@ export const kindColor = (kind: NoteKind) => `var(--kind-${kind})`;
 export function parseNote(value: unknown): Note | null {
   const n = value as Note;
   if (!n || typeof n !== "object") return null;
-  const note = { ...n, tr: n.tr === "en" ? "en" : "ru" } as Note;
+  const note = { ...n, tr: LANGS.includes(n.tr) ? n.tr : "ru" } as Note;
   return isNote(note) ? note : null;
 }
 
@@ -31,7 +31,7 @@ export function isNote(value: unknown): value is Note {
   const n = value as Note;
   return (
     !!n &&
-    (n.tr === "ru" || n.tr === "en") &&
+    LANGS.includes(n.tr) &&
     typeof n.id === "string" &&
     typeof n.book === "string" &&
     Number.isFinite(n.chapter) &&

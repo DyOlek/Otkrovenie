@@ -4,9 +4,14 @@
 Sources (public domain):
   ru: Russian Synodal Translation, USFM files from https://github.com/khayk/bibles (ru-synod)
   en: King James Version, JSON from https://github.com/thiagobodruk/bible (en_kjv)
+  de: Luther Bible 1912, USFM from https://ebible.org/details.php?id=deu1912
 
-Usage: python3 scripts/build_bible.py <dir-with-usfm> <path-to-en_kjv.json>
+Every source is optional: translations that are not passed keep their existing
+public/bible/<lang>/ files, and books.generated.ts is rebuilt from what is on disk.
+
+Usage: python3 scripts/build_bible.py [--ru DIR] [--en en_kjv.json] [--de DIR]
 """
+import argparse
 import json
 import re
 import sys
@@ -39,6 +44,21 @@ BOOKS = [
     ("3JN", "3 Иоанна", "3 John"), ("JUD", "Иуды", "Jude"), ("REV", "Откровение", "Revelation"),
 ]
 
+DE_NAMES = [
+    "1. Mose", "2. Mose", "3. Mose", "4. Mose", "5. Mose", "Josua", "Richter", "Rut", "1. Samuel",
+    "2. Samuel", "1. Könige", "2. Könige", "1. Chronik", "2. Chronik", "Esra", "Nehemia", "Ester",
+    "Hiob", "Psalmen", "Sprüche", "Prediger", "Hohelied", "Jesaja", "Jeremia", "Klagelieder",
+    "Hesekiel", "Daniel", "Hosea", "Joel", "Amos", "Obadja", "Jona", "Micha", "Nahum", "Habakuk",
+    "Zefanja", "Haggai", "Sacharja", "Maleachi", "Matthäus", "Markus", "Lukas", "Johannes",
+    "Apostelgeschichte", "Römer", "1. Korinther", "2. Korinther", "Galater", "Epheser", "Philipper",
+    "Kolosser", "1. Thessalonicher", "2. Thessalonicher", "1. Timotheus", "2. Timotheus", "Titus",
+    "Philemon", "Hebräer", "Jakobus", "1. Petrus", "2. Petrus", "1. Johannes", "2. Johannes",
+    "3. Johannes", "Judas", "Offenbarung",
+]
+assert len(DE_NAMES) == len(BOOKS)
+
+# Word-level markup such as \w Wort|strong="G3056"\w* keeps only the word.
+WORD = re.compile(r"\\w\s+([^|\\]*)\|[^\\]*\\w\*")
 MARKER = re.compile(r"\\[a-z0-9]+\*?")
 
 
@@ -50,7 +70,7 @@ def parse_usfm(path: Path) -> list[list[str]]:
             chapters.append([])
         elif line.startswith("\\v "):
             m = re.match(r"\\v\s+(\d+)(?:-\d+)?\s*(.*)", line)
-            num, text = int(m.group(1)), MARKER.sub("", m.group(2)).strip()
+            num, text = int(m.group(1)), re.sub(r"\s+", " ", MARKER.sub("", WORD.sub(r"\1", m.group(2)))).strip()
             verses = chapters[-1]
             while len(verses) < num - 1:
                 verses.append("")
@@ -60,28 +80,43 @@ def parse_usfm(path: Path) -> list[list[str]]:
     return chapters
 
 
-def main() -> None:
-    usfm_dir, kjv_path = Path(sys.argv[1]), Path(sys.argv[2])
-    root = Path(__file__).resolve().parent.parent
-    kjv = json.loads(kjv_path.read_text(encoding="utf-8-sig"))
-    assert len(kjv) == 66
+def write_book(root: Path, lang: str, code: str, chapters: list[list[str]]) -> None:
+    out = root / "public" / "bible" / lang / f"{code}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(chapters, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    for lang in ("ru", "en"):
-        (root / "public" / "bible" / lang).mkdir(parents=True, exist_ok=True)
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ru", type=Path, help="directory with Synodal USFM files")
+    ap.add_argument("--en", type=Path, help="en_kjv.json")
+    ap.add_argument("--de", type=Path, help="directory with Luther 1912 USFM files")
+    args = ap.parse_args()
+    root = Path(__file__).resolve().parent.parent
+
+    kjv = json.loads(args.en.read_text(encoding="utf-8-sig")) if args.en else None
+    for i, (code, _, _) in enumerate(BOOKS):
+        if args.ru:
+            write_book(root, "ru", code, parse_usfm(next(args.ru.glob(f"*{code}ru-synod.usfm"))))
+        if kjv:
+            write_book(root, "en", code, kjv[i]["chapters"])
+        if args.de:
+            chapters = parse_usfm(next(args.de.glob(f"*{code}deu1912.usfm")))
+            write_book(root, "de", code, chapters)
+            empty = sum(1 for c in chapters for v in c if not v)
+            print(f"{code}: de {len(chapters)} ch, empty verses {empty}")
 
     meta = []
     for i, (code, ru, en) in enumerate(BOOKS):
-        ru_chapters = parse_usfm(next(usfm_dir.glob(f"*{code}ru-synod.usfm")))
-        en_chapters = kjv[i]["chapters"]
-        for lang, chapters in (("ru", ru_chapters), ("en", en_chapters)):
-            out = root / "public" / "bible" / lang / f"{code}.json"
-            out.write_text(json.dumps(chapters, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        meta.append({"id": code, "ru": ru, "en": en, "chapters": {"ru": len(ru_chapters), "en": len(en_chapters)}})
-        empty = sum(1 for c in ru_chapters for v in c if not v)
-        print(f"{code}: ru {len(ru_chapters)} ch, en {len(en_chapters)} ch, empty ru verses {empty}")
+        counts = {
+            lang: len(json.loads((root / "public" / "bible" / lang / f"{code}.json").read_text(encoding="utf-8")))
+            for lang in ("ru", "en", "de")
+        }
+        meta.append({"id": code, "ru": ru, "en": en, "de": DE_NAMES[i], "chapters": counts})
 
     ts = "// Generated by scripts/build_bible.py — do not edit by hand.\n"
     ts += "export const BOOKS_DATA = " + json.dumps(meta, ensure_ascii=False, indent=2) + " as const;\n"
+    (root / "src" / "lib").mkdir(parents=True, exist_ok=True)
     (root / "src" / "lib" / "books.generated.ts").write_text(ts, encoding="utf-8")
 
 

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LANGS, type Lang } from "@/lib/books";
 import { useI18n, type TKey } from "@/lib/i18n";
 
 const NAV: { href: string; key: TKey }[] = [
@@ -43,9 +44,18 @@ export function Header() {
         ))}
       </nav>
       <div className="header-tools">
-        <button className="chip" onClick={() => setLang(lang === "ru" ? "en" : "ru")} aria-label={t("language")}>
-          {lang === "ru" ? "EN" : "RU"}
-        </button>
+        <select
+          className="chip lang-select"
+          value={lang}
+          onChange={(e) => setLang(e.target.value as Lang)}
+          aria-label={t("language")}
+        >
+          {LANGS.map((l) => (
+            <option key={l} value={l}>
+              {l.toUpperCase()}
+            </option>
+          ))}
+        </select>
         <button className="chip" onClick={toggleTheme} aria-label={t("theme")}>
           {theme === "dark" ? "☀" : "☾"}
         </button>

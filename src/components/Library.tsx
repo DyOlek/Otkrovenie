@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { BOOKS, formatRef, getBook } from "@/lib/books";
+import { BOOKS, TR_SHORT, formatRef, getBook } from "@/lib/books";
 import { useI18n, useLocale, type TKey } from "@/lib/i18n";
 import { exportPayload, importNotes, useNotes } from "@/lib/notes-store";
 import { kindColor, NOTE_KINDS, type NoteKind } from "@/lib/types";
@@ -128,7 +128,7 @@ export function Library() {
               </div>
               <p className="note-text">{n.text}</p>
               <Link href={noteHref(n)} className="ref-link">
-                {formatRef(n.book, n.chapter, n.verse, lang)} · {n.tr === "ru" ? "СП" : "KJV"} →
+                {formatRef(n.book, n.chapter, n.verse, lang)} · {TR_SHORT[n.tr]} →
               </Link>
             </li>
           ))}

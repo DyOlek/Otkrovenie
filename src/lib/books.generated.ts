@@ -4,594 +4,726 @@ export const BOOKS_DATA = [
     "id": "GEN",
     "ru": "Бытие",
     "en": "Genesis",
+    "de": "1. Mose",
     "chapters": {
       "ru": 50,
-      "en": 50
+      "en": 50,
+      "de": 50
     }
   },
   {
     "id": "EXO",
     "ru": "Исход",
     "en": "Exodus",
+    "de": "2. Mose",
     "chapters": {
       "ru": 40,
-      "en": 40
+      "en": 40,
+      "de": 40
     }
   },
   {
     "id": "LEV",
     "ru": "Левит",
     "en": "Leviticus",
+    "de": "3. Mose",
     "chapters": {
       "ru": 27,
-      "en": 27
+      "en": 27,
+      "de": 27
     }
   },
   {
     "id": "NUM",
     "ru": "Числа",
     "en": "Numbers",
+    "de": "4. Mose",
     "chapters": {
       "ru": 36,
-      "en": 36
+      "en": 36,
+      "de": 36
     }
   },
   {
     "id": "DEU",
     "ru": "Второзаконие",
     "en": "Deuteronomy",
+    "de": "5. Mose",
     "chapters": {
       "ru": 34,
-      "en": 34
+      "en": 34,
+      "de": 34
     }
   },
   {
     "id": "JOS",
     "ru": "Иисус Навин",
     "en": "Joshua",
+    "de": "Josua",
     "chapters": {
       "ru": 24,
-      "en": 24
+      "en": 24,
+      "de": 24
     }
   },
   {
     "id": "JDG",
     "ru": "Судьи",
     "en": "Judges",
+    "de": "Richter",
     "chapters": {
       "ru": 21,
-      "en": 21
+      "en": 21,
+      "de": 21
     }
   },
   {
     "id": "RUT",
     "ru": "Руфь",
     "en": "Ruth",
+    "de": "Rut",
     "chapters": {
       "ru": 4,
-      "en": 4
+      "en": 4,
+      "de": 4
     }
   },
   {
     "id": "1SA",
     "ru": "1 Царств",
     "en": "1 Samuel",
+    "de": "1. Samuel",
     "chapters": {
       "ru": 31,
-      "en": 31
+      "en": 31,
+      "de": 31
     }
   },
   {
     "id": "2SA",
     "ru": "2 Царств",
     "en": "2 Samuel",
+    "de": "2. Samuel",
     "chapters": {
       "ru": 24,
-      "en": 24
+      "en": 24,
+      "de": 24
     }
   },
   {
     "id": "1KI",
     "ru": "3 Царств",
     "en": "1 Kings",
+    "de": "1. Könige",
     "chapters": {
       "ru": 22,
-      "en": 22
+      "en": 22,
+      "de": 22
     }
   },
   {
     "id": "2KI",
     "ru": "4 Царств",
     "en": "2 Kings",
+    "de": "2. Könige",
     "chapters": {
       "ru": 25,
-      "en": 25
+      "en": 25,
+      "de": 25
     }
   },
   {
     "id": "1CH",
     "ru": "1 Паралипоменон",
     "en": "1 Chronicles",
+    "de": "1. Chronik",
     "chapters": {
       "ru": 29,
-      "en": 29
+      "en": 29,
+      "de": 29
     }
   },
   {
     "id": "2CH",
     "ru": "2 Паралипоменон",
     "en": "2 Chronicles",
+    "de": "2. Chronik",
     "chapters": {
       "ru": 36,
-      "en": 36
+      "en": 36,
+      "de": 36
     }
   },
   {
     "id": "EZR",
     "ru": "Ездра",
     "en": "Ezra",
+    "de": "Esra",
     "chapters": {
       "ru": 10,
-      "en": 10
+      "en": 10,
+      "de": 10
     }
   },
   {
     "id": "NEH",
     "ru": "Неемия",
     "en": "Nehemiah",
+    "de": "Nehemia",
     "chapters": {
       "ru": 13,
-      "en": 13
+      "en": 13,
+      "de": 13
     }
   },
   {
     "id": "EST",
     "ru": "Есфирь",
     "en": "Esther",
+    "de": "Ester",
     "chapters": {
       "ru": 10,
-      "en": 10
+      "en": 10,
+      "de": 10
     }
   },
   {
     "id": "JOB",
     "ru": "Иов",
     "en": "Job",
+    "de": "Hiob",
     "chapters": {
       "ru": 42,
-      "en": 42
+      "en": 42,
+      "de": 42
     }
   },
   {
     "id": "PSA",
     "ru": "Псалтирь",
     "en": "Psalms",
+    "de": "Psalmen",
     "chapters": {
       "ru": 151,
-      "en": 150
+      "en": 150,
+      "de": 150
     }
   },
   {
     "id": "PRO",
     "ru": "Притчи",
     "en": "Proverbs",
+    "de": "Sprüche",
     "chapters": {
       "ru": 31,
-      "en": 31
+      "en": 31,
+      "de": 31
     }
   },
   {
     "id": "ECC",
     "ru": "Екклесиаст",
     "en": "Ecclesiastes",
+    "de": "Prediger",
     "chapters": {
       "ru": 12,
-      "en": 12
+      "en": 12,
+      "de": 12
     }
   },
   {
     "id": "SNG",
     "ru": "Песнь Песней",
     "en": "Song of Solomon",
+    "de": "Hohelied",
     "chapters": {
       "ru": 8,
-      "en": 8
+      "en": 8,
+      "de": 8
     }
   },
   {
     "id": "ISA",
     "ru": "Исаия",
     "en": "Isaiah",
+    "de": "Jesaja",
     "chapters": {
       "ru": 66,
-      "en": 66
+      "en": 66,
+      "de": 66
     }
   },
   {
     "id": "JER",
     "ru": "Иеремия",
     "en": "Jeremiah",
+    "de": "Jeremia",
     "chapters": {
       "ru": 52,
-      "en": 52
+      "en": 52,
+      "de": 52
     }
   },
   {
     "id": "LAM",
     "ru": "Плач Иеремии",
     "en": "Lamentations",
+    "de": "Klagelieder",
     "chapters": {
       "ru": 5,
-      "en": 5
+      "en": 5,
+      "de": 5
     }
   },
   {
     "id": "EZK",
     "ru": "Иезекииль",
     "en": "Ezekiel",
+    "de": "Hesekiel",
     "chapters": {
       "ru": 48,
-      "en": 48
+      "en": 48,
+      "de": 48
     }
   },
   {
     "id": "DAN",
     "ru": "Даниил",
     "en": "Daniel",
+    "de": "Daniel",
     "chapters": {
       "ru": 14,
-      "en": 12
+      "en": 12,
+      "de": 12
     }
   },
   {
     "id": "HOS",
     "ru": "Осия",
     "en": "Hosea",
+    "de": "Hosea",
     "chapters": {
       "ru": 14,
-      "en": 14
+      "en": 14,
+      "de": 14
     }
   },
   {
     "id": "JOL",
     "ru": "Иоиль",
     "en": "Joel",
+    "de": "Joel",
     "chapters": {
       "ru": 3,
-      "en": 3
+      "en": 3,
+      "de": 3
     }
   },
   {
     "id": "AMO",
     "ru": "Амос",
     "en": "Amos",
+    "de": "Amos",
     "chapters": {
       "ru": 9,
-      "en": 9
+      "en": 9,
+      "de": 9
     }
   },
   {
     "id": "OBA",
     "ru": "Авдий",
     "en": "Obadiah",
+    "de": "Obadja",
     "chapters": {
       "ru": 1,
-      "en": 1
+      "en": 1,
+      "de": 1
     }
   },
   {
     "id": "JON",
     "ru": "Иона",
     "en": "Jonah",
+    "de": "Jona",
     "chapters": {
       "ru": 4,
-      "en": 4
+      "en": 4,
+      "de": 4
     }
   },
   {
     "id": "MIC",
     "ru": "Михей",
     "en": "Micah",
+    "de": "Micha",
     "chapters": {
       "ru": 7,
-      "en": 7
+      "en": 7,
+      "de": 7
     }
   },
   {
     "id": "NAM",
     "ru": "Наум",
     "en": "Nahum",
+    "de": "Nahum",
     "chapters": {
       "ru": 3,
-      "en": 3
+      "en": 3,
+      "de": 3
     }
   },
   {
     "id": "HAB",
     "ru": "Аввакум",
     "en": "Habakkuk",
+    "de": "Habakuk",
     "chapters": {
       "ru": 3,
-      "en": 3
+      "en": 3,
+      "de": 3
     }
   },
   {
     "id": "ZEP",
     "ru": "Софония",
     "en": "Zephaniah",
+    "de": "Zefanja",
     "chapters": {
       "ru": 3,
-      "en": 3
+      "en": 3,
+      "de": 3
     }
   },
   {
     "id": "HAG",
     "ru": "Аггей",
     "en": "Haggai",
+    "de": "Haggai",
     "chapters": {
       "ru": 2,
-      "en": 2
+      "en": 2,
+      "de": 2
     }
   },
   {
     "id": "ZEC",
     "ru": "Захария",
     "en": "Zechariah",
+    "de": "Sacharja",
     "chapters": {
       "ru": 14,
-      "en": 14
+      "en": 14,
+      "de": 14
     }
   },
   {
     "id": "MAL",
     "ru": "Малахия",
     "en": "Malachi",
+    "de": "Maleachi",
     "chapters": {
       "ru": 4,
-      "en": 4
+      "en": 4,
+      "de": 4
     }
   },
   {
     "id": "MAT",
     "ru": "От Матфея",
     "en": "Matthew",
+    "de": "Matthäus",
     "chapters": {
       "ru": 28,
-      "en": 28
+      "en": 28,
+      "de": 28
     }
   },
   {
     "id": "MRK",
     "ru": "От Марка",
     "en": "Mark",
+    "de": "Markus",
     "chapters": {
       "ru": 16,
-      "en": 16
+      "en": 16,
+      "de": 16
     }
   },
   {
     "id": "LUK",
     "ru": "От Луки",
     "en": "Luke",
+    "de": "Lukas",
     "chapters": {
       "ru": 24,
-      "en": 24
+      "en": 24,
+      "de": 24
     }
   },
   {
     "id": "JHN",
     "ru": "От Иоанна",
     "en": "John",
+    "de": "Johannes",
     "chapters": {
       "ru": 21,
-      "en": 21
+      "en": 21,
+      "de": 21
     }
   },
   {
     "id": "ACT",
     "ru": "Деяния",
     "en": "Acts",
+    "de": "Apostelgeschichte",
     "chapters": {
       "ru": 28,
-      "en": 28
+      "en": 28,
+      "de": 28
     }
   },
   {
     "id": "ROM",
     "ru": "Римлянам",
     "en": "Romans",
+    "de": "Römer",
     "chapters": {
       "ru": 16,
-      "en": 16
+      "en": 16,
+      "de": 16
     }
   },
   {
     "id": "1CO",
     "ru": "1 Коринфянам",
     "en": "1 Corinthians",
+    "de": "1. Korinther",
     "chapters": {
       "ru": 16,
-      "en": 16
+      "en": 16,
+      "de": 16
     }
   },
   {
     "id": "2CO",
     "ru": "2 Коринфянам",
     "en": "2 Corinthians",
+    "de": "2. Korinther",
     "chapters": {
       "ru": 13,
-      "en": 13
+      "en": 13,
+      "de": 13
     }
   },
   {
     "id": "GAL",
     "ru": "Галатам",
     "en": "Galatians",
+    "de": "Galater",
     "chapters": {
       "ru": 6,
-      "en": 6
+      "en": 6,
+      "de": 6
     }
   },
   {
     "id": "EPH",
     "ru": "Ефесянам",
     "en": "Ephesians",
+    "de": "Epheser",
     "chapters": {
       "ru": 6,
-      "en": 6
+      "en": 6,
+      "de": 6
     }
   },
   {
     "id": "PHP",
     "ru": "Филиппийцам",
     "en": "Philippians",
+    "de": "Philipper",
     "chapters": {
       "ru": 4,
-      "en": 4
+      "en": 4,
+      "de": 4
     }
   },
   {
     "id": "COL",
     "ru": "Колоссянам",
     "en": "Colossians",
+    "de": "Kolosser",
     "chapters": {
       "ru": 4,
-      "en": 4
+      "en": 4,
+      "de": 4
     }
   },
   {
     "id": "1TH",
     "ru": "1 Фессалоникийцам",
     "en": "1 Thessalonians",
+    "de": "1. Thessalonicher",
     "chapters": {
       "ru": 5,
-      "en": 5
+      "en": 5,
+      "de": 5
     }
   },
   {
     "id": "2TH",
     "ru": "2 Фессалоникийцам",
     "en": "2 Thessalonians",
+    "de": "2. Thessalonicher",
     "chapters": {
       "ru": 3,
-      "en": 3
+      "en": 3,
+      "de": 3
     }
   },
   {
     "id": "1TI",
     "ru": "1 Тимофею",
     "en": "1 Timothy",
+    "de": "1. Timotheus",
     "chapters": {
       "ru": 6,
-      "en": 6
+      "en": 6,
+      "de": 6
     }
   },
   {
     "id": "2TI",
     "ru": "2 Тимофею",
     "en": "2 Timothy",
+    "de": "2. Timotheus",
     "chapters": {
       "ru": 4,
-      "en": 4
+      "en": 4,
+      "de": 4
     }
   },
   {
     "id": "TIT",
     "ru": "Титу",
     "en": "Titus",
+    "de": "Titus",
     "chapters": {
       "ru": 3,
-      "en": 3
+      "en": 3,
+      "de": 3
     }
   },
   {
     "id": "PHM",
     "ru": "Филимону",
     "en": "Philemon",
+    "de": "Philemon",
     "chapters": {
       "ru": 1,
-      "en": 1
+      "en": 1,
+      "de": 1
     }
   },
   {
     "id": "HEB",
     "ru": "Евреям",
     "en": "Hebrews",
+    "de": "Hebräer",
     "chapters": {
       "ru": 13,
-      "en": 13
+      "en": 13,
+      "de": 13
     }
   },
   {
     "id": "JAS",
     "ru": "Иакова",
     "en": "James",
+    "de": "Jakobus",
     "chapters": {
       "ru": 5,
-      "en": 5
+      "en": 5,
+      "de": 5
     }
   },
   {
     "id": "1PE",
     "ru": "1 Петра",
     "en": "1 Peter",
+    "de": "1. Petrus",
     "chapters": {
       "ru": 5,
-      "en": 5
+      "en": 5,
+      "de": 5
     }
   },
   {
     "id": "2PE",
     "ru": "2 Петра",
     "en": "2 Peter",
+    "de": "2. Petrus",
     "chapters": {
       "ru": 3,
-      "en": 3
+      "en": 3,
+      "de": 3
     }
   },
   {
     "id": "1JN",
     "ru": "1 Иоанна",
     "en": "1 John",
+    "de": "1. Johannes",
     "chapters": {
       "ru": 5,
-      "en": 5
+      "en": 5,
+      "de": 5
     }
   },
   {
     "id": "2JN",
     "ru": "2 Иоанна",
     "en": "2 John",
+    "de": "2. Johannes",
     "chapters": {
       "ru": 1,
-      "en": 1
+      "en": 1,
+      "de": 1
     }
   },
   {
     "id": "3JN",
     "ru": "3 Иоанна",
     "en": "3 John",
+    "de": "3. Johannes",
     "chapters": {
       "ru": 1,
-      "en": 1
+      "en": 1,
+      "de": 1
     }
   },
   {
     "id": "JUD",
     "ru": "Иуды",
     "en": "Jude",
+    "de": "Judas",
     "chapters": {
       "ru": 1,
-      "en": 1
+      "en": 1,
+      "de": 1
     }
   },
   {
     "id": "REV",
     "ru": "Откровение",
     "en": "Revelation",
+    "de": "Offenbarung",
     "chapters": {
       "ru": 22,
-      "en": 22
+      "en": 22,
+      "de": 22
     }
   }
 ] as const;
